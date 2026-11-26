@@ -6,8 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A research deliverable for the QWorld Hackathon Quantathon CR 2026 (Challenge 3): quantum
 phase transition and quench dynamics studies, each comparing a classical exact-diagonalization
-(ED) baseline against quantum approaches (Trotterized time evolution, VQE). There are **two
-self-contained notebooks**, both finished, plus a hand-derivation theory doc for the second:
+(ED) baseline against quantum approaches (Trotterized time evolution, VQE). There are **three
+self-contained notebooks**, all finished, plus a hand-derivation theory doc for Fermi-Hubbard:
 
 - **`TFIM_ED_Trotter_VQE_merged.ipynb`** — the finished deliverable. **Transverse-Field Ising
   Model** on `N_QUBITS = 6` sites, ED vs. Trotter (`guppylang` + Quantinuum's Selene emulator)
@@ -23,6 +23,22 @@ self-contained notebooks**, both finished, plus a hand-derivation theory doc for
   for the whole notebook because of Section D's VQE — rationale under Notebook architecture). A structural
   consequence worth knowing up front: a 3-site ring (unlike 4×2's 4-site ring) is **not
   bipartite**, so Section B/C's Trotter circuit needs **9** mutually-commuting layers, not 7.
+- **`FermiHubbard2D_QiskitNature.ipynb`** — a library-based companion to the Fermi-Hubbard
+  notebook (**in Spanish**, prose and plots). Same 3×2 ladder, parameters and A/B/C/D structure,
+  but the lattice, Hamiltonian, Jordan-Wigner mapping and Trotter step come from libraries:
+  `SquareLattice` + `FermiHubbardModel` + `JordanWignerMapper` (qiskit-nature) and
+  `PauliEvolutionGate` with `LieTrotter`/`SuzukiTrotter(order=2,4)` (qiskit). ED restricts the
+  library `SparsePauliOp`'s sparse matrix to the `(N_↑,N_↓)` sector (computational basis states
+  have definite occupations under JW), and every section compares against numbers copied from the
+  hand-derived notebook's outputs (hard-coded constants such as `E0_MANUAL`, `ERR_MANUAL`,
+  `VQE_MANUAL`, `CX_MANUAL = 148`) — update them if that notebook's results change. Key
+  differences to know: qiskit-nature **interleaves spins** (mode `2i` = site `i` ↑, `2i+1` = ↓),
+  so Z-strings are up to 5 long (vs. 2) and bitstrings are read differently; the library's
+  first-order step orders terms as the `SparsePauliOp` lists them (not in commuting layers) and
+  converges with slope ≈1.3 (vs. the hand-built 9-layer step's ≈2). Particle number is still
+  conserved because each bond's `XZ…X`/`YZ…Y` pair is adjacent in that order (verified
+  numerically in B.1, not guaranteed by the API). Runs end to end in ~6.5 min (VQE ~75 s per
+  `U/t`); emits `fh_nature_*.png`. Needs `qiskit-nature` (in `requirements.txt`).
 - **`fermi_hubbard_theory.md`** — hand-derived theory for the Fermi-Hubbard notebook: lattice
   Hamiltonian, Jordan-Wigner mapping (with the per-bond Z-string costs specific to this 2D
   ladder), Trotter layer structure, and what each notebook section builds. Read this before
