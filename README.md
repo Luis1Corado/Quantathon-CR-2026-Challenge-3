@@ -111,7 +111,7 @@ jupyter notebook TFIM_ED_Trotter_VQE_merged.ipynb
 ```
 
 (o `jupyter lab` si se prefiere esa interfaz). Una vez abierto, **Run All** ejecuta el
-notebook de principio a fin y regenera todas las figuras en el directorio raíz del
+notebook de principio a fin y regenera todas las figuras en la carpeta `figuras/` del
 repositorio:
 
 - `tfim_phase_diagram.png`
