@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+% babel-spanish is not installed here: set the Spanish captions by hand.
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\refname}{Referencias}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\title{¿Por qué el salto en $U/t \approx 4.3$ no es una transición de fase?\\[4pt]
+\large Análisis de tamaño finito del modelo de Fermi-Hubbard en escaleras $3\times2$, $4\times2$ y $5\times2$}
+\author{Luis Corado}
+\date{Quantathon CR 2026 --- Reto 3}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En la escalera $3\times2$ del proyecto, el estado base cambia de golpe en $U/t \approx 4.3$:
+la correlación de espín en los peldaños cambia de signo, se abre la brecha de espín y la doble
+ocupación hace un quiebre. En este documento argumento que ese salto es un \emph{cruce de niveles
+propio de un cúmulo de 6 sitios} y no una transición de fase. Para comprobarlo repetí el mismo
+cálculo de diagonalización exacta en escaleras de 8 y 10 sitios. En la $4\times2$ el salto no
+aparece, y en la $5\times2$ aparece en otro valor ($U/t \approx 2.4$). Un punto crítico real no
+dependería del tamaño de esa forma.
+\end{abstract}
+
+\section{La pregunta}
+
+El barrido de diagonalización exacta (ED) de la Sección~A del notebook muestra, en la escalera
+$3\times2$ a llenado medio, un cambio brusco en $U/t \approx 4.3$
+(Tabla~\ref{tab:3x2}). El estado base pasa de un \textbf{triplete} ($S=1$) a un estado de
+\textbf{singletes de peldaño} ($S=0$), y todas las observables lo registran a la vez. La
+pregunta es natural: si el estado base cambia claramente, ¿por qué no lo llamo transición de fase?
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+$U/t$ & corr.\ peldaño & corr.\ pierna & $\Delta_s/t$ & doble ocup. \\
+\midrule
+1.0 & $+0.010$ & $-0.053$ & 0 & 0.201 \\
+4.0 & $\mathbf{+0.052}$ & $-0.066$ & 0 & 0.121 \\
+4.5 & $\mathbf{-0.145}$ & $-0.060$ & 0.020 & 0.080 \\
+8.0 & $-0.176$ & $-0.064$ & 0.301 & 0.038 \\
+\bottomrule
+\end{tabular}
+\caption{Escalera $3\times2$: el salto entre $U/t=4.0$ y $4.5$.}
+\label{tab:3x2}
+\end{table}
+
+\section{Qué es (y qué no es) una transición de fase}
+
+Una fase es una propiedad del sistema \textbf{infinito} (límite termodinámico). Hay una
+transición de fase en $U_c$ cuando la energía \emph{por sitio},
+\[
+  e(U) = \lim_{L\to\infty} \frac{E_0(U)}{L},
+\]
+deja de ser una función suave en $U_c$. En la práctica, para afirmar que un salto visto en un
+cúmulo finito es la huella de una transición, el salto tiene que:
+\begin{enumerate}
+  \item \textbf{persistir} al aumentar el tamaño $L$;
+  \item ocurrir en un $U_c$ que \textbf{converja} a un valor fijo al crecer $L$;
+  \item separar estados que se distinguen por algo \textbf{intensivo} (un parámetro de orden
+        por sitio, o una brecha), que no se anule cuando $L\to\infty$.
+\end{enumerate}
+En un sistema finito, en cambio, los cruces de niveles son comunes: basta que dos autoestados
+con simetrías distintas intercambien su orden en energía. Cada uno de esos cruces produce un
+salto en las observables del estado base, pero la mayoría desaparece o cambia de lugar al
+crecer el sistema.
+
+\section{De dónde sale el triplete: una capa a medio llenar}
+
+Con $U=0$ los electrones ocupan los niveles de una partícula de la red. En una escalera
+$L_x\times2$ con piernas periódicas, esos niveles son
+\[
+  \varepsilon_{k,\pm} = -2t\cos\!\left(\frac{2\pi k}{L_x}\right) \pm t,
+  \qquad k = 0,\dots,L_x-1,
+\]
+donde el signo $\pm$ corresponde a la combinación de las dos piernas en el peldaño. Los
+momentos $k$ y $-k$ dan niveles dobles. A llenado medio caben $L_x$ electrones por espín, y
+según cuántos sitios tenga la pierna, el último nivel queda lleno o a medio llenar
+(Figura~\ref{fig:niveles}).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{../figuras/fermi_hubbard_niveles_una_particula.png}
+\caption{Niveles de una partícula con $U=0$. En la $3\times2$ y la $5\times2$ el último nivel
+ocupado es doble y queda con 2 electrones en 4 lugares (capa abierta). En la $4\times2$ el
+nivel $-1$ es triple y se llena por completo (capa cerrada).}
+\label{fig:niveles}
+\end{figure}
+
+Cuando la capa queda abierta, los dos electrones del nivel doble prefieren alinear su espín
+(regla de Hund): la parte orbital de la función de onda queda antisimétrica, se evitan y pagan
+menos $U$. Por eso, a $U$ pequeño, el estado base es un triplete. Con $U$ grande los electrones
+se localizan, el superintercambio $J\approx 4t^2/U$ favorece espines opuestos en cada peldaño y
+gana el singlete. Como un estado tiene $S=1$ y el otro $S=0$, el Hamiltoniano no los puede
+mezclar: no hay un cruce evitado que suavice el paso, y el estado base cambia de golpe.
+
+La conclusión de esta sección ya sugiere la respuesta: el triplete depende de un detalle del
+cúmulo (si el último nivel queda o no a medio llenar), no de la física del modelo.
+
+\section{La prueba: el mismo cálculo en tres tamaños}
+
+Repetí el barrido de la Sección~A, con el mismo Hamiltoniano y las mismas convenciones
+(piernas periódicas, peldaños abiertos, $\mu=U/2$, signo de Jordan-Wigner), en escaleras de
+6, 8 y 10 sitios, con $U/t$ de 0.25 a 8 en pasos de 0.25. La posición del cruce la refiné por
+bisección sobre $\Delta_s$. Los resultados de la $3\times2$ coinciden con los del notebook.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{../figuras/fermi_hubbard_tamano_finito.png}
+\caption{Doble ocupación, brecha de carga, brecha de espín y correlación de espín en el
+peldaño para las tres escaleras. Las líneas punteadas marcan el cruce triplete $\to$ singlete
+de cada una; la $4\times2$ no tiene.}
+\label{fig:tamano}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Red & Sitios & Dim.\ sector & Capa en $U=0$ & Cruce triplete $\to$ singlete \\
+\midrule
+$3\times2$ & 6  & 400    & abierta  & $U/t \approx 4.38$ \\
+$4\times2$ & 8  & 4\,900 & cerrada  & \textbf{no hay} \\
+$5\times2$ & 10 & 63\,504 & abierta & $U/t \approx 2.37$ \\
+\bottomrule
+\end{tabular}
+\caption{Resumen. ``Dim.\ sector'' es la dimensión del sector de llenado medio
+($N_\uparrow=N_\downarrow=L/2$).}
+\label{tab:resumen}
+\end{table}
+
+Lo que muestra la Figura~\ref{fig:tamano}:
+
+\begin{itemize}
+  \item \textbf{En la $4\times2$ no hay ningún salto.} El estado base es singlete para todo $U$,
+        $\Delta_s>0$ siempre (de 1.81 en $U/t=0.5$ a 0.29 en $U/t=8$), la correlación del
+        peldaño es negativa desde el principio y todas las curvas son suaves.
+  \item \textbf{En la $5\times2$ el salto existe, pero se movió} a $U/t\approx 2.37$. El
+        ``punto crítico'' no converge: va de 4.38 a 2.37 entre 6 y 10 sitios, y en 8 sitios
+        ni siquiera existe. El criterio 2 de la sección anterior falla.
+  \item \textbf{La brecha de carga es suave en los tres tamaños} y crece aproximadamente como
+        $U$ a acoplamiento fuerte. Esa es la observable que refleja la física de aislante tipo
+        Mott, y no muestra ninguna singularidad.
+  \item \textbf{A $U$ grande las tres escaleras coinciden en lo cualitativo}: singletes de
+        peldaño, $\Delta_s \approx 0.27$--$0.30$, doble ocupación $\approx 0.04$. Es decir,
+        todas terminan en la misma fase; lo único que cambia entre tamaños es lo que pasa a $U$
+        pequeño, que es justo donde manda el detalle de la capa.
+\end{itemize}
+
+\section{Por qué el triplete no sobrevive en el sistema infinito}
+
+\begin{enumerate}
+  \item \textbf{No tiene parámetro de orden intensivo.} El triplete tiene espín total $S=1$
+        repartido en $L$ sitios: magnetización $1/L$ por sitio, que tiende a cero. No es un
+        ferromagneto; es un solo cuanto de espín en todo el cúmulo.
+  \item \textbf{Su ventaja de energía no es extensiva.} El triplete gana por el acomodo de dos
+        electrones en un nivel, una energía de orden $U$ multiplicada por un factor que no
+        crece con $L$. Por sitio, esa ventaja tiende a cero, así que no puede producir una
+        singularidad en $e(U)$.
+  \item \textbf{Depende de la paridad del cúmulo.} Que la capa quede abierta o cerrada depende
+        de $L_x$ (Figura~\ref{fig:niveles}); en el límite $L_x\to\infty$ los niveles forman una
+        banda continua y la distinción desaparece. El que el cruce baje de 4.38 a 2.37 al pasar
+        de 6 a 10 sitios es consistente con eso, aunque con solo dos tamaños de capa abierta
+        no lo puedo extrapolar.
+\end{enumerate}
+
+\section{Qué se sabe de la escalera infinita: trabajos con conclusiones similares}
+
+La escalera de Hubbard de dos piernas a llenado medio está bien estudiada, con métodos
+numéricos y analíticos que llegan a la misma conclusión desde direcciones distintas: hay
+\textbf{una sola fase}, con brecha de carga y brecha de espín para todo $U>0$, sin un $U_c$
+finito.
+
+\begin{itemize}
+  \item \textbf{DMRG (numérico, sistemas grandes).} Noack, White y Scalapino estudiaron la
+        escalera con el grupo de renormalización de la matriz densidad (DMRG), en sistemas mucho
+        más largos que los que permite ED. Ya en 1994 encontraron que a llenado medio las
+        correlaciones antiferromagnéticas decaen exponencialmente: un líquido de espín, no un
+        estado ordenado \cite{noack1994}. En su estudio extenso de 1996 concluyen que la escalera
+        a llenado medio es un \emph{aislante con brecha de espín para todo valor no nulo de $U$}
+        (y del salto entre piernas $t_\perp$) \cite{noack1996}. Es la misma conclusión que
+        defiendo aquí: la brecha existe desde $U\to0^+$ y no se abre en un $U_c$.
+  \item \textbf{Grupo de renormalización a acoplamiento débil (analítico).} Balents y Fisher
+        clasificaron las fases posibles de dos cadenas de Hubbard acopladas cuando la
+        interacción es débil \cite{balents1996}. Lin, Balents y Fisher mostraron después que, a
+        llenado medio, \emph{cualquier} interacción repulsiva débil lleva al sistema a un
+        aislante de Mott con todas sus excitaciones con brecha (la fase ``D-Mott'', con
+        correlaciones de pares tipo $d$) \cite{lin1998}. Es decir, la fase con brecha aparece ya
+        para $U$ infinitesimal; no hace falta superar ningún umbral.
+  \item \textbf{Acoplamiento fuerte: escaleras de espín.} Con $U$ grande el modelo se reduce a
+        una escalera de Heisenberg. Dagotto y Rice revisan cómo las escaleras con un número
+        \emph{par} de piernas tienen solo orden magnético de corto alcance y una brecha finita
+        para todas las excitaciones magnéticas, con un estado base de singletes de peldaño
+        \cite{dagotto1996}. Es el régimen que mis tres cúmulos alcanzan a $U$ grande
+        (Figura~\ref{fig:tamano}).
+  \item \textbf{Efectos de tamaño finito en ED.} Gros señala que, en diagonalización exacta de
+        clústeres de Hubbard, las correcciones de tamaño finito suelen ser \emph{no monótonas}
+        con el número de sitios, porque la geometría del clúster cambia mucho de un tamaño a
+        otro, y propone integrar sobre condiciones de frontera para reducirlas
+        \cite{gros1996}. Eso es exactamente lo que veo: 6 y 10 sitios tienen capa abierta y 8
+        no, de modo que el comportamiento a $U$ pequeño salta de un tamaño al siguiente en
+        lugar de converger de forma ordenada.
+\end{itemize}
+
+Los dos extremos (débil y fuerte) describen la misma fase, conectada de forma suave, y el DMRG
+lo confirma en sistemas grandes. Lo que veo en mis cúmulos es consistente con eso: la
+$4\times2$, que no tiene capa abierta, muestra directamente el comportamiento suave, y las otras
+dos llegan a la misma fase una vez que $U$ supera el efecto de la capa.
+
+Por esto en el póster y en el notebook hablo de un \textbf{crossover} y marco $U/t\approx4.3$
+como ``cruce de niveles'', no como punto crítico. Para tener una transición de fase verdadera
+habría que cambiar el modelo, por ejemplo con un potencial alternado (Hubbard iónico) o una
+interacción entre vecinos $V$ (Hubbard extendido).
+
+\section{Limitaciones de este análisis}
+
+\begin{itemize}
+  \item Son tres tamaños pequeños (6, 8 y 10 sitios), no un estudio sistemático de escalamiento
+        de tamaño finito. Alcanza para mostrar que el salto depende del cúmulo, no para calcular
+        cantidades del límite termodinámico.
+  \item La $4\times2$ también tiene efectos de tamaño finito, solo que de otro tipo: su capa
+        cerrada deja una brecha de nivel de $2t$ en $U=0$, y por eso $\Delta_c$ y $\Delta_s$ son
+        grandes a $U$ pequeño (en una escalera infinita tenderían a cero cuando $U\to0$).
+  \item Con piernas periódicas de 4 sitios, la $4\times2$ es geométricamente un cubo: todos sus
+        enlaces son equivalentes, y por eso sus correlaciones de peldaño y de pierna salen
+        idénticas.
+  \item El cruce de la $3\times2$, refinado por bisección, queda en $U/t\approx4.38$. En el póster
+        y el notebook aparece como $\approx4.3$ porque allí solo se ubicó entre los puntos 4.0 y
+        4.5 de la malla.
+\end{itemize}
+
+\section{Conclusión}
+
+El estado base de la escalera $3\times2$ sí cambia en $U/t\approx4.3$, pero ese cambio es un
+cruce de niveles entre un triplete y un singlete, causado por un nivel de una partícula que
+queda a medio llenar en un cúmulo de 6 sitios. Al cambiar el tamaño, el cruce desaparece
+($4\times2$) o se mueve ($5\times2$), no tiene un parámetro de orden que sobreviva al límite
+termodinámico, y la escalera infinita tiene una sola fase con brecha para todo $U>0$. Por eso
+lo describo como un efecto de tamaño finito dentro de un crossover, no como una transición de
+fase.
+
+\medskip
+\noindent\textbf{Para decirlo:} \emph{``En 4.3 sí cambia el estado base, pero es un cruce de
+niveles de un sistema de 6 sitios, no una transición de fase. Lo comprobé repitiendo el cálculo
+en escaleras de 8 y 10 sitios: en la de 8 no aparece, y en la de 10 aparece en otro valor de
+$U$. Una transición de verdad tendría un $U$ crítico que no depende del tamaño.''}
+
+\paragraph{Reproducibilidad.} Las figuras y los números de este documento salen de un script
+en la raíz del repositorio (ED en sectores de número de partículas fijo, mismas convenciones
+que la Sección~A del notebook; tarda alrededor de un minuto):
+\begin{center}
+\texttt{venv/bin/python fermi\_hubbard\_tamano\_finito.py}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{noack1994} R.~M.~Noack, S.~R.~White y D.~J.~Scalapino, ``Correlations in a two-chain
+Hubbard model'', \emph{Phys.\ Rev.\ Lett.}\ \textbf{73}, 882 (1994). arXiv:cond-mat/9401013.
+\bibitem{noack1996} R.~M.~Noack, S.~R.~White y D.~J.~Scalapino, ``The ground state of the
+two-leg Hubbard ladder: a density-matrix renormalization group study'', \emph{Physica C}
+\textbf{270}, 281 (1996). arXiv:cond-mat/9601047.
+\bibitem{balents1996} L.~Balents y M.~P.~A.~Fisher, ``Weak-coupling phase diagram of the
+two-chain Hubbard model'', \emph{Phys.\ Rev.\ B} \textbf{53}, 12133 (1996).
+arXiv:cond-mat/9503045.
+\bibitem{lin1998} H.-H.~Lin, L.~Balents y M.~P.~A.~Fisher, ``Exact SO(8) symmetry in the
+weakly-interacting two-leg ladder'', \emph{Phys.\ Rev.\ B} \textbf{58}, 1794 (1998).
+arXiv:cond-mat/9801285.
+\bibitem{dagotto1996} E.~Dagotto y T.~M.~Rice, ``Surprises on the way from one- to
+two-dimensional quantum magnets: the ladder materials'', \emph{Science} \textbf{271}, 618
+(1996). arXiv:cond-mat/9509181.
+\bibitem{gros1996} C.~Gros, ``Control of the finite-size corrections in exact diagonalization
+studies'', \emph{Phys.\ Rev.\ B} \textbf{53}, 6865 (1996). arXiv:cond-mat/9511113.
+\end{thebibliography}
+
+\end{document}

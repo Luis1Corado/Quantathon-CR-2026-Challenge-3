@@ -76,7 +76,7 @@ dejarían de coincidir.
 
 > **Para decirlo:** "Jordan-Wigner asigna un qubit a cada modo y reproduce el signo fermiónico
 > con cadenas de Z. En 2D algunos enlaces quedan lejos en el orden y pagan cadenas más largas;
-> en nuestra escalera, las más largas son de dos qubits, en los peldaños."
+> en esta escalera, las más largas son de dos qubits, en los peldaños."
 
 Derivación completa: `fermi_hubbard_theory.md` §2.1–2.3.
 
@@ -336,7 +336,7 @@ J ≈ 4t²/U. Cada peldaño forma su propio singlete:
 | **Correlación de peldaño** salta a −0.15 / −0.18 | Espines antialineados en los peldaños (singletes); negativo = opuestos. |
 
 > **Para decirlo:** "Dos espines pueden sumar su espín, que es el triplete, o cancelarlo, que es
-> el singlete. Con interacción débil, nuestra red tiene un nivel a medio llenar y los electrones
+> el singlete. Con interacción débil, esta red tiene un nivel a medio llenar y los electrones
 > se alinean, como en la regla de Hund: el estado base es un triplete. Con interacción fuerte
 > prefieren espines opuestos con su vecino de peldaño y forman singletes. En U/t ≈ 4.3 se
 > cruzan: ese es el salto que se ve en la gráfica."
@@ -374,3 +374,101 @@ compuertas básicas dan los **148 CNOT por paso** del póster.
 
 > **Para decirlo:** "Una capa es un grupo de compuertas que conmutan y se aplican juntas. Las 9
 > capas contienen 18 saltos, uno por enlace y espín, más 6 interacciones, una por sitio."
+
+---
+
+## 7 · ¿Qué es la correlación de espín, cómo se calculó y por qué salta en U/t ≈ 4.3?
+
+### Qué se mide
+
+En cada sitio *i* se define la componente *z* del espín:
+
+```
+S^z_i = ½ (n_i↑ − n_i↓)
+
+  sitio con un ↑ solo     →  +½
+  sitio con un ↓ solo     →  −½
+  vacío o doble (↑↓)      →   0
+```
+
+La **correlación** entre dos sitios es ⟨S^z_a S^z_b⟩:
+
+- **Positiva** → espines tendiendo a estar alineados (ferromagnético).
+- **Negativa** → espines tendiendo a estar opuestos (antiferromagnético).
+- Magnitud máxima **¼**, cuando ambos sitios tienen un solo electrón.
+
+### Cómo se calculó (función `sz_sz_correlation`, Sección A.4 del notebook)
+
+1. ED da el estado base |ψ₀⟩ en el sector de llenado medio (3↑, 3↓): **400 estados de Fock**.
+2. S^z_a S^z_b es **diagonal en la base de ocupación**: en cada estado de Fock *s* vale un número
+   fijo, que se lee de los bits (bit *i* = ↑ en el sitio *i*, bit *i*+6 = ↓ en el sitio *i*). Así:
+
+   ```
+   ⟨S^z_a S^z_b⟩ = Σ_s |ψ_s|² · s^z_a(s) · s^z_b(s)
+   ```
+
+   No hacen falta signos fermiónicos ni cadenas de Z: solo probabilidades de ocupación.
+3. Se promedia por tipo de enlace:
+   - **Peldaño:** los 3 pares verticales (x,0)–(x,1).
+   - **Pierna:** los 6 enlaces horizontales de los dos anillos.
+
+### Lo que sale
+
+| U/t | peldaño | pierna | Δ_s | doble ocup. |
+|---|---|---|---|---|
+| 1.0 | +0.010 | −0.053 | 0 | 0.201 |
+| 4.0 | **+0.052** | −0.066 | 0 | 0.121 |
+| 4.5 | **−0.145** | −0.060 | 0.020 | 0.080 |
+| 8.0 | −0.176 | −0.064 | 0.301 | 0.038 |
+
+La pierna casi no cambia. El peldaño **cambia de signo de golpe** entre 4.0 y 4.5, y en el mismo
+punto se abre Δ_s y la doble ocupación hace un quiebre (baja 0.041 de un punto al otro, contra
+~0.014 entre sus vecinos).
+
+### Por qué hay un salto
+
+1. **U pequeño → triplete (S = 1).** El nivel 0 (doble) queda a medio llenar y los dos
+   electrones de ese nivel alinean el espín, como en la regla de Hund (ver sección 5). La
+   correlación del peldaño es ligeramente positiva y Δ_s = 0.
+2. **U grande → singletes de peldaño (S = 0).** Los electrones se localizan y el
+   superintercambio (J ≈ 4t²/U) favorece espines opuestos en cada peldaño. La correlación del
+   peldaño se vuelve claramente negativa (≈ −0.15 a −0.18).
+3. **Las energías de los dos estados se cruzan en U/t ≈ 4.3.** Como uno tiene S = 1 y el otro
+   S = 0, están en **sectores de simetría distintos**: el Hamiltoniano no los mezcla, así que no
+   hay un "cruce evitado" que suavice el paso. El estado base cambia de golpe de uno a otro y
+   todas las observables saltan juntas.
+
+```
+ cruce EVITADO (misma simetría)         cruce REAL (simetrías distintas, este caso)  
+
+   ──────╮      ╭──────                    ───────╲   ╱───────
+          ╰────╯         ← se repelen,             ╳          ← se atraviesan,
+          ╭────╮           cambio suave    ───────╱   ╲───────   cambio brusco
+   ──────╯      ╰──────
+```
+
+### Por qué no es una transición de fase
+
+El salto viene del **nivel degenerado de un cúmulo de solo 6 sitios**. En una escalera larga ese
+nivel no existe, y el singlete de peldaño se conecta suavemente con U → 0⁺, sin salto. Por eso el
+póster habla de **crossover** y marca 4.3 como "cruce de niveles", no como punto crítico.
+Verificación: las energías mínimas de los sectores S_z = 0, 1 y 2. Por debajo de 4.3, las de 0 y 1
+son idénticas (triplete); por encima, la de S_z = 0 queda más abajo (singlete).
+
+### Detalles finos (por si preguntan)
+
+- **Solo se mide la componente z.** En el singlete, por simetría de rotación,
+  ⟨**S**_a·**S**_b⟩ = 3⟨S^z_a S^z_b⟩ ≈ 3 × (−0.176) ≈ −0.53. Un singlete perfecto daría −0.75;
+  la diferencia viene de los doblones (fluctuaciones de carga) y de los enlaces de pierna.
+- **En el régimen triplete, el número no es "la" correlación del estado.** Se mide el miembro
+  m = 0 del triplete, que no es invariante bajo rotaciones. "Ligeramente ferromagnético" está
+  bien; no conviene sobreinterpretarlo.
+- **El punto U = 0 (−0.021) no es confiable.** Ahí el estado base es degenerado y `eigsh`
+  devuelve un vector arbitrario dentro de ese subespacio.
+
+> **Para decirlo:** "La correlación de espín mide si los espines de dos sitios vecinos tienden a
+> apuntar igual o al revés. La calculé con diagonalización exacta: como S^z es diagonal en la
+> base de ocupación, basta pesar cada estado por su probabilidad. En los peldaños pasa de
+> ligeramente positiva a claramente negativa en U/t ≈ 4.3, porque el estado base cambia de un
+> triplete a singletes de peldaño. No es una transición de fase: es un cruce de niveles propio
+> de un sistema de 6 sitios."

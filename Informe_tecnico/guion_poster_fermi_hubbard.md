@@ -13,11 +13,11 @@ tablas y una frase clave por sección; **todo lo que hay que explicar está aqu�
 
 👉 Título y pregunta del encabezado.
 
-> "Nuestro proyecto responde una pregunta concreta: **¿qué tan lejos llegan los métodos
-> cuánticos frente a la solución exacta?** Tomamos un modelo de materiales fuertemente
-> correlacionados, el modelo de Fermi-Hubbard, y lo resolvimos de tres formas: de forma exacta
+> "Mi proyecto responde una pregunta concreta: **¿qué tan lejos llegan los métodos
+> cuánticos frente a la solución exacta?** Tomé un modelo de materiales fuertemente
+> correlacionados, el modelo de Fermi-Hubbard, y lo resolví de tres formas: de forma exacta
 > en una computadora clásica, con evolución temporal en circuitos cuánticos (Trotter) y con un
-> algoritmo variacional (VQE). Después comparamos los tres."
+> algoritmo variacional (VQE). Después comparé los tres."
 
 ---
 
@@ -28,24 +28,24 @@ tablas y una frase clave por sección; **todo lo que hay que explicar está aqu�
 > "El Hamiltoniano tiene dos términos que compiten. El primero, con *t*, deja que los
 > electrones salten entre sitios vecinos: favorece que se muevan. El segundo, con *U*, castiga
 > que dos electrones compartan un sitio: favorece que se queden quietos, uno por sitio. Toda la
-> física sale de la competencia entre *t* y *U*, así que fijamos *t* = 1 y barremos *U/t*."
+> física sale de la competencia entre *t* y *U*, así que fijé *t* = 1 y barrí *U/t*."
 
 > "La red es una escalera de 3 por 2: 6 sitios, con las piernas periódicas y los peldaños
 > abiertos. Cada sitio puede tener un electrón con espín arriba y otro con espín abajo, así que
 > son 12 modos fermiónicos y, con la transformación de Jordan-Wigner, **12 qubits**. La
-> transformación la derivamos a mano, no con una librería automática."
+> transformación la derivé a mano, no con una librería automática."
 
-- Trabajamos a **llenado medio**: 3 electrones con espín arriba y 3 abajo, con μ = U/2.
+- Trabajo a **llenado medio**: 3 electrones con espín arriba y 3 abajo, con μ = U/2.
 - En 2D, Jordan-Wigner deja algunos saltos entre qubits no vecinos: 10 de los 18 términos de
   salto llevan una "cadena de Z" de 1 o 2 qubits, que cuesta compuertas extra.
 
 👉 Tabla "plan 4×2 / usado 3×2".
 
-> "El plan original era una escalera de 4×2, 16 qubits. Lo que nos obligó a reducirla fue el
+> "El plan original era una escalera de 4×2, 16 qubits. Lo que me obligó a reducirla fue el
 > VQE: a 16 qubits no convergía ni en el caso más fácil, *U* = 0. Llegaba a −5.3 cuando la
 > respuesta exacta es −12. A 12 qubits cada circuito cuesta unos 0.04 s en vez de 0.3–0.7 s, y
-> eso nos permitió un ansatz más expresivo y varios reinicios del optimizador. Para comparar
-> lo mismo con los tres métodos, cambiamos **todo** el proyecto a 3×2."
+> eso me permitió un ansatz más expresivo y varios reinicios del optimizador. Para comparar
+> lo mismo con los tres métodos, cambié **todo** el proyecto a 3×2."
 
 > "Esto tuvo un costo inesperado: un anillo de 3 sitios **no es bipartito**. Dos enlaces
 > cualesquiera de un triángulo comparten un vértice, así que no se pueden aplicar a la vez. Por
@@ -54,7 +54,7 @@ tablas y una frase clave por sección; **todo lo que hay que explicar está aqu�
 
 👉 Tabla de métodos.
 
-> "ED nos da la respuesta exacta y sirve de referencia. Trotter responde preguntas de
+> "ED da la respuesta exacta y sirve de referencia. Trotter responde preguntas de
 > dinámica, y VQE busca el estado base."
 
 ---
@@ -72,20 +72,20 @@ tablas y una frase clave por sección; **todo lo que hay que explicar está aqu�
 > como *U*. Esa es la firma de un aislante tipo Mott: mover carga cuesta energía."
 
 > "Algo importante: en una escalera de dos piernas **no hay transición de fase**. No hay un
-> *U* crítico donde algo cambie bruscamente; es un **crossover** suave. Por eso hablamos de
+> *U* crítico donde algo cambie bruscamente; es un **crossover** suave. Por eso hablo de
 > 'crossover' y no de 'transición'."
 
 👉 La línea punteada en *U/t* ≈ 4.3 y la fila "Estado base" de la tabla.
 
 > "Pero sí aparece algo brusco en *U/t* ≈ 4.3: la correlación de espín en los peldaños salta,
 > la doble ocupación hace un quiebre y la brecha de espín, que valía exactamente cero, se
-> abre. Investigamos qué era: es un **cruce de niveles por tamaño finito**."
+> abre. Investigué qué era: es un **cruce de niveles por tamaño finito**."
 
 > "Los niveles de energía de un electrón en esta red son −3, −1, 0, 0, 2 y 2. Con 3 electrones
 > por espín se llenan −3 y −1, pero el nivel 0, que es doble, queda **a medio llenar**. Los
 > dos electrones de ese nivel prefieren alinear su espín, como en la regla de Hund. Por eso,
 > hasta *U/t* ≈ 4.3, el estado base es un **triplete**. Por encima, gana un **singlete de
-> peldaño**, que es la física esperada en una escalera grande. Lo verificamos comparando las
+> peldaño**, que es la física esperada en una escalera grande. Lo verifiqué comparando las
 > energías de los sectores de espín 0, 1 y 2. No es un error del código, es un efecto real de
 > usar solo 6 sitios."
 
@@ -95,10 +95,10 @@ tablas y una frase clave por sección; **todo lo que hay que explicar está aqu�
 
 👉 La línea de parámetros sobre las gráficas.
 
-> "Ahora, la parte cuántica que mejor funcionó. Hicimos un experimento de **quench**: empezamos
-> con la pierna de abajo llena, dos electrones en cada sitio (lo que llamamos *doblones*), y la
-> pierna de arriba vacía. La doble ocupación inicial es 0.5. Después dejamos que el sistema
-> evolucione y vemos qué pasa con los doblones."
+> "Ahora, la parte cuántica que mejor funcionó. Hice un experimento de **quench**: empiezo
+> con la pierna de abajo llena, dos electrones en cada sitio (lo que se llama *doblones*), y la
+> pierna de arriba vacía. La doble ocupación inicial es 0.5. Después dejo que el sistema
+> evolucione y veo qué pasa con los doblones."
 
 > "Es el mismo protocolo de los experimentos con átomos fríos en redes ópticas, por ejemplo
 > el de Strohmaier y colaboradores en 2010, así que hay física real que comparar."
@@ -126,7 +126,7 @@ tablas y una frase clave por sección; **todo lo que hay que explicar está aqu�
 
 👉 Puntos (circuito) sobre la línea continua (exacto).
 
-> "Lo importante para nuestra pregunta: los puntos del circuito caen encima de la curva exacta.
+> "Lo importante para mi pregunta: los puntos del circuito caen encima de la curva exacta.
 > La diferencia típica es de 0.001 a 0.005, que es del tamaño del ruido estadístico de 2000
 > shots. Es decir, **el circuito de Trotter reproduce la dinámica exacta**, y además captura un
 > fenómeno físico real."
@@ -164,7 +164,7 @@ tablas y una frase clave por sección; **todo lo que hay que explicar está aqu�
 
 👉 Panel de energía, luego el de doble ocupación (las diferencias numéricas no están en el póster: dílas tú).
 
-> "Por último, el VQE. Usamos un **ansatz Hamiltoniano-Variacional**: las mismas compuertas
+> "Por último, el VQE. Usé un **ansatz Hamiltoniano-Variacional**: las mismas compuertas
 > del circuito de Trotter, pero con cada ángulo libre. Son 48 parámetros. La ventaja es que
 > conserva el número de electrones de cada espín por construcción, así que el optimizador nunca
 > se sale del sector físico correcto."
@@ -174,7 +174,7 @@ tablas y una frase clave por sección; **todo lo que hay que explicar está aqu�
 > y 12 % en términos relativos. En la doble ocupación es peor: a *U/t* = 2 la sobreestima, y a
 > *U/t* = 4 y 8 la subestima. Falla en ambas direcciones."
 
-> "Comprobamos el Hamiltoniano y el circuito contra la solución exacta, así que el problema no
+> "Comprobé el Hamiltoniano y el circuito contra la solución exacta, así que el problema no
 > está ahí, sino en el **optimizador**. COBYLA, aun con 3 reinicios aleatorios y 600
 > iteraciones cada uno, no encuentra el mínimo global de este paisaje de energía. Cada valor de
 > *U* ya cuesta más de un minuto de cómputo."
@@ -189,11 +189,11 @@ tablas y una frase clave por sección; **todo lo que hay que explicar está aqu�
 
 👉 El bloque de conclusiones, un punto a la vez.
 
-> "Para cerrar, volvemos a la pregunta: ¿qué tan lejos llegan los métodos cuánticos?"
+> "Para cerrar, vuelvo a la pregunta: ¿qué tan lejos llegan los métodos cuánticos?"
 
 1. > "**Trotter funciona.** Reproduce la dinámica exacta dentro del ruido de medición y captura
    > física real: la supresión del decaimiento de doblones."
-2. > "**El circuito lo construimos a mano**: Jordan-Wigner, 9 capas por paso y unos 148
+2. > "**El circuito lo construí a mano**: Jordan-Wigner, 9 capas por paso y unos 148
    > CNOT, sin un mapeo automático."
 3. > "**VQE es el cuello de botella.** Capta la tendencia, pero no la precisión, y su costo
    > decidió el tamaño de todo el proyecto."
@@ -215,8 +215,8 @@ que cambiar el modelo, por ejemplo con un potencial alternado (Hubbard iónico) 
 interacción entre vecinos *V* (Hubbard extendido).
 
 **¿Para qué sirve el término μ del Hamiltoniano?**
-Es el potencial químico. Lo fijamos en μ = *U*/2 para estar a llenado medio (3 electrones ↑
-y 3 ↓ en 6 sitios), que es la forma estándar del modelo en ese régimen. Como trabajamos
+Es el potencial químico. Lo fijé en μ = *U*/2 para estar a llenado medio (3 electrones ↑
+y 3 ↓ en 6 sitios), que es la forma estándar del modelo en ese régimen. Como trabajo
 siempre con el número de partículas fijo, μ·*N* es solo una constante: desplaza las energías,
 pero no cambia el estado base, la dinámica ni las brechas. Además simplifica el circuito: con
 μ = *U*/2, los términos de un qubit de la interacción se cancelan exactamente y en cada sitio
@@ -235,14 +235,14 @@ espín. En un aislante de Mott la carga queda congelada (Δ_c grande), pero el e
 siendo barato. Por eso se miden por separado."
 
 **¿Cómo calcularon las brechas?**
-"Las calculamos con diagonalización exacta: buscamos la energía mínima en sectores con un
+"Las calculé con diagonalización exacta: busqué la energía mínima en sectores con un
 electrón más o menos para la brecha de carga, y con un espín volteado para la de espín, y
-restamos. Cada sector tiene entre 225 y 400 estados, así que es instantáneo. Con VQE se podría
+resté. Cada sector tiene entre 225 y 400 estados, así que es instantáneo. Con VQE se podría
 hacer igual, pero su error en la energía sería mayor que las brechas mismas."
 
 **¿Cómo funciona el mapeo de Jordan-Wigner?**
 "Jordan-Wigner asigna un qubit a cada modo y reproduce el signo fermiónico con cadenas de Z. En
-2D algunos enlaces quedan lejos en el orden y pagan cadenas más largas; en nuestra escalera, las
+2D algunos enlaces quedan lejos en el orden y pagan cadenas más largas; en esta escalera, las
 más largas son de dos qubits, en los peldaños."
 
 **¿Por qué son 9 capas por paso de Trotter?**
@@ -257,7 +257,7 @@ saltos, uno por enlace y espín, más 6 interacciones, una por sitio."
 
 **¿Qué son el singlete y el triplete?**
 "Dos espines pueden sumar su espín, que es el triplete, o cancelarlo, que es el singlete. Con
-interacción débil, nuestra red tiene un nivel a medio llenar y los electrones se alinean, como en
+interacción débil, esta red tiene un nivel a medio llenar y los electrones se alinean, como en
 la regla de Hund: el estado base es un triplete. Con interacción fuerte prefieren espines
 opuestos con su vecino de peldaño y forman singletes. En *U/t* ≈ 4.3 se cruzan: ese es el salto
 que se ve en la gráfica."
@@ -265,32 +265,32 @@ que se ve en la gráfica."
 **¿Por qué 3×2 y no 4×2?**
 Por el VQE: a 16 qubits no convergía ni en *U* = 0 (−5.28 contra −12.00), y un optimizador
 con gradiente tardaba 24 minutos por corrida sin cerrar la brecha. Para comparar el mismo
-sistema con los tres métodos, cambiamos todo a 3×2.
+sistema con los tres métodos, cambié todo a 3×2.
 
 **Si el esquema es de primer orden, ¿por qué la pendiente es 2?**
 "Primer orden" describe el error de cada paso. Para un observable cualquiera, el error total
 crece como Δt. Pero el término principal del error es una integral de conmutadores entre el
-estado y el observable, y para combinaciones particulares puede anularse. Lo medimos en dos
-redes y dio prácticamente igual (1.96 y 1.98). No tenemos una prueba analítica.
+estado y el observable, y para combinaciones particulares puede anularse. Lo medí en dos
+redes y dio prácticamente igual (1.96 y 1.98). No tengo una prueba analítica.
 
 **¿Por qué Trotter funciona y VQE no?**
-Trotter no optimiza nada: aplica una secuencia fija de compuertas cuyo error controlamos con
+Trotter no optimiza nada: aplica una secuencia fija de compuertas cuyo error controlo con
 Δt. VQE depende de que un optimizador clásico encuentre el mínimo global en un paisaje de 48
 dimensiones, y COBYLA es un optimizador local.
 
 **¿Qué es el salto en *U/t* ≈ 4.3? ¿No es un error?**
 Es un cruce de niveles. El nivel de un electrón con energía 0 es doble y a llenado medio queda
 semi-lleno, así que a *U* pequeño el estado base es un triplete (espín 1). A *U/t* ≈ 4.3 lo
-supera un singlete. Lo verificamos con las energías mínimas de los sectores con *S_z* = 0, 1 y 2:
+supera un singlete. Lo verifiqué con las energías mínimas de los sectores con *S_z* = 0, 1 y 2:
 por debajo del cruce, las de 0 y 1 son idénticas.
 
 **¿Correría esto en hardware real?**
-Todavía no lo probamos: todo es simulación ideal, sin ruido. Cada paso de Trotter tiene 9 capas
+Todavía no lo he probado: todo es simulación ideal, sin ruido. Cada paso de Trotter tiene 9 capas
 con cadenas de Z, y 50 pasos son un circuito profundo para el hardware actual. Sería el
 siguiente paso, empezando por pocos pasos y *U* grande.
 
 **¿Por qué Qiskit y no guppylang/Selene como en el estudio de TFIM?**
-Para este modelo queríamos construir a mano la transformación de Jordan-Wigner y las capas de
+Para este modelo quería construir a mano la transformación de Jordan-Wigner y las capas de
 Trotter, y usar la librería solo para las compuertas y la simulación. Qiskit Aer, además, es
 mucho más rápido a este tamaño: el notebook completo corre en menos de 10 minutos.
 

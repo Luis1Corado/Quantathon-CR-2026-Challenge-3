@@ -52,6 +52,12 @@ By the user's choice the poster is **figures and tables first, with one short me
 section**. Explanations belong in `guion_poster_fermi_hubbard.md`, the Spanish speaker script
 (timed sections, likely Q&A, backup numbers), not on the poster. Keep numbers in sync across the poster tables, the script, and
 the notebook.
+`analisis_tamano_finito_fermi_hubbard.tex`/`.pdf` is a short Spanish article arguing the
+`U/t ≈ 4.3` jump is a finite-size level crossing, not a phase transition: it reruns the Section A
+ED sweep on 3×2/4×2/5×2 ladders via the standalone root script `fermi_hubbard_tamano_finito.py`
+(~1 min, writes `figuras/fermi_hubbard_tamano_finito.png` and `figuras/fermi_hubbard_niveles_una_particula.png`).
+Result: 4×2 is a closed shell with no crossing; 5×2 crosses at `U/t ≈ 2.37`; the bisected 3×2
+crossing is `4.38` (the poster/notebook's "≈ 4.3" is the coarse-grid value).
 `notas_estudio_fermi_hubbard.md` holds Spanish study notes in Q&A form (Jordan-Wigner, charge/spin
 gaps and how ED computes them, why 9 Trotter layers, singlet vs. triplet, 9 layers vs. 18 hop gates), with numbers matching
 the poster. The poster (`poster_fermi_hubbard.tex`) is a single frame filled close to the page bottom, so adding text or enlarging the
@@ -59,7 +65,7 @@ the poster. The poster (`poster_fermi_hubbard.tex`) is a single frame filled clo
 the rendered page after edits. The notebook saves figures at 300 dpi for print.
 Numbers quoted in the decks and poster are a snapshot from when it was written; if a
 notebook re-run changes them meaningfully, update the slide text, not just the embedded figures
-(the figures auto-update on rebuild since they're `\includegraphics`'d from the repo root, but
+(the figures auto-update on rebuild since they're `\includegraphics`'d from `figuras/`, but
 numbers typed directly into the slide text do not). Rebuild either with:
 
 ```bash
@@ -70,7 +76,7 @@ cd Informe_tecnico && pdflatex presentacion_fermi_hubbard.tex                   
 
 Needs a LaTeX install with `beamer`, `tikz`, `booktabs`, and `braket`. `presentacion_fermi_hubbard_resultados.tex`
 also needs `graphicx` (for the embedded PNGs) and must be built from inside `Informe_tecnico/` —
-it references the root-level `fermi_hubbard_*.png` figures as `../fermi_hubbard_*.png`.
+it references the `figuras/fermi_hubbard_*.png` figures as `../figuras/fermi_hubbard_*.png`.
 
 ## Language and docs to keep in sync
 
@@ -165,13 +171,13 @@ Fermi-Hubbard notebook runs end to end as:
 venv/bin/jupyter nbconvert --to notebook --execute --inplace FermiHubbard2D_ED_Trotter_VQE.ipynb
 ```
 
-Running `TFIM_ED_Trotter_VQE_merged.ipynb` regenerates the figures in the repo root:
+Running `TFIM_ED_Trotter_VQE_merged.ipynb` regenerates the figures in `figuras/`:
 `tfim_phase_diagram.png`, `tfim_quench_h{0.5,1.0,2.0}_trotter_vs_exact.png`,
 `trotter_error_convergence.png`, `tfim_vqe_vs_ed_N6.png`. These TFIM PNGs are **not committed
 and not present** in this checkout (only the `fermi_hubbard_*.png` figures are) — they exist
 only after a full TFIM run, which needs the Selene toolchain.
 
-Running `FermiHubbard2D_ED_Trotter_VQE.ipynb` (all sections) regenerates
+Running `FermiHubbard2D_ED_Trotter_VQE.ipynb` (all sections) regenerates, in `figuras/`,
 `fermi_hubbard_2d_phase_diagram.png`, `fermi_hubbard_quench_U{1.0,4.0,8.0}_trotter_vs_exact.png`,
 `fermi_hubbard_trotter_error_convergence.png`, `fermi_hubbard_trotter_step_circuit.png`, and
 `fermi_hubbard_vqe_vs_ed.png`.
